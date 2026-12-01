@@ -21,10 +21,12 @@ const BEAR_BODY_CUT_BPS = -10.0;
 const ABSORB_LWICK_BPS = 5.0;
 const DEPTH_INFLOW_PCT = 1.2;
 const HALF_TARGET_BPS = 4800n;
-const FULL_TARGET_BPS = 9200n;
+const FULL_TARGET_BPS = 9800n;
 const CORE_TRANCHE_USDC = 400n * USDC_RAW;
+const SELL_TRANCHE_USDC = 400n * USDC_RAW;
 const SCALP_BUFFER_USDC = 101n * USDC_RAW;
-const TARGET_TRADES_PER_230 = 23;
+const TARGET_TRADES_PER_230 = 22;
+const CADENCE_MAX_BARS = 235;
 const PROBE_MAX_HOLD_BARS = 4;
 const COOLDOWN_BARS = 6;
 const MAX_SLIPPAGE_CORE_BPS = 90;
@@ -160,6 +162,13 @@ function decideSymbol(state: BarsState, bar: Bar, seq: number): OrderInput[] {
   }
 
   if (st.regime === 0 && qty > 0n && !st.probeOpen) {
+    if (posVal > SELL_TRANCHE_USDC * 14n / 10n) {
+      const sq = (qty * SELL_TRANCHE_USDC) / posVal;
+      const rem = qty - sq;
+      if (sq > 0n && state.value(symbol, sq) >= minNotional && state.value(symbol, rem) >= minNotional) {
+        return [{ side: 'sell', symbol, qty: sq, max_slippage_bps: MAX_SLIPPAGE_CORE_BPS }];
+      }
+    }
     return [{ side: 'sell', symbol, qty, max_slippage_bps: MAX_SLIPPAGE_CORE_BPS }];
   }
 
@@ -174,7 +183,8 @@ function decideSymbol(state: BarsState, bar: Bar, seq: number): OrderInput[] {
   }
 
   const effectiveSeq = seq - state.warmupBars;
-  const desiredTrades = Math.floor((effectiveSeq * TARGET_TRADES_PER_230) / 230);
+  const cappedSeq = effectiveSeq < CADENCE_MAX_BARS ? effectiveSeq : CADENCE_MAX_BARS;
+  const desiredTrades = Math.floor((cappedSeq * TARGET_TRADES_PER_230) / 228);
   const gap = seq - st.lastCadenceSeq;
   const minGap = filledTrades + 2 <= desiredTrades ? 4 : 5;
 
