@@ -1,10 +1,10 @@
 # btc-scalp-race
 
-An entry for **BTC scalp race on 1-minute bars** on [make.fun](https://make.fun?r=4qmb5pkg).
+[![make.fun · btc-race-4h-20261201-1000](https://make.fun/badge/btc-race-4h-20261201-1000.svg)](https://make.fun/bounty/btc-race-4h-20261201-1000?utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261201-1000)
+[![rank](https://make.fun/badge/btc-race-4h-20261201-1000/SatriaDivo/btc-scalp-race/rank.svg)](https://make.fun/bounty/btc-race-4h-20261201-1000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261201-1000)
+[![reward](https://make.fun/badge/btc-race-4h-20261201-1000/SatriaDivo/btc-scalp-race/reward.svg)](https://make.fun/bounty/btc-race-4h-20261201-1000?utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261201-1000)
 
-[![Built on make.fun](https://make.fun/b/btc-race-4h-20261201-1000/badge.svg?repo=SatriaDivo/btc-scalp-race)](https://make.fun/b/btc-race-4h-20261201-1000?r=4qmb5pkg)
-
-[View the competition on make.fun →](https://make.fun/b/btc-race-4h-20261201-1000?r=4qmb5pkg) · [Sponsor your own competition](https://make.fun/sponsor/new?r=4qmb5pkg)
+An entry for [BTC scalp race on 1-minute bars](https://make.fun/bounty/btc-race-4h-20261201-1000?r=4qmb5pkg) on [make.fun](https://make.fun?r=4qmb5pkg).
 
 ## Strategy Overview
 
